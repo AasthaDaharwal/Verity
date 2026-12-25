@@ -1,0 +1,55 @@
+const multer = require("multer");
+const path = require("path");
+const fs = require("fs");
+const crypto = require("crypto");
+
+// Private upload directory
+const uploadDirectory = path.join(
+    __dirname,
+    "../private-uploads"
+);
+
+// Create directory if it doesn't exist
+if (!fs.existsSync(uploadDirectory)) {
+    fs.mkdirSync(uploadDirectory, { recursive: true });
+}
+
+// Configure storage
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        cb(null, uploadDirectory);
+    },
+
+    filename: (req, file, cb) => {
+        const uniqueName =
+            crypto.randomUUID() + path.extname(file.originalname).toLowerCase();
+
+        cb(null, uniqueName);
+    }
+});
+
+// Allow only PDF, JPG and PNG
+const fileFilter = (req, file, cb) => {
+    const allowedTypes = [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+    ];
+
+    if (allowedTypes.includes(file.mimetype)) {
+        cb(null, true);
+    } else {
+        cb(new Error("Only PDF, JPG and PNG files are allowed."));
+    }
+};
+
+// Multer configuration
+const upload = multer({
+    storage,
+    fileFilter,
+    limits: {
+        fileSize: 10 * 1024 * 1024
+    }
+});
+
+module.exports = upload;
