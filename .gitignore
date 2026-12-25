@@ -8,3 +8,12 @@ __pycache__/
 .venv/
 venv/
 *.pyc
+
+
+# Private uploaded documents
+backend/private-uploads/
+
+# Personal marksheet and OCR test images
+ai-service/*.png
+ai-service/*.jpg
+ai-service/*.jpeg
