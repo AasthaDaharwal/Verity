@@ -1,0 +1,252 @@
+
+.documents-page {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.documents-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.document-stat {
+  background: #ffffff;
+  border: 1px solid #e3ebe9;
+  border-radius: 12px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.document-stat span {
+  color: #75858c;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.document-stat strong {
+  color: #20313a;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.documents-panel {
+  background: #ffffff;
+  border: 1px solid #e3ebe9;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.documents-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  border-bottom: 1px solid #e3ebe9;
+}
+
+.documents-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  max-width: 430px;
+  padding: 11px 13px;
+  border: 1px solid #e3ebe9;
+  border-radius: 8px;
+  color: #75858c;
+}
+
+.documents-search input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-family: inherit;
+  font-size: 13px;
+  color: #20313a;
+}
+
+.documents-filter,
+.document-type-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 13px;
+  border: 1px solid #e3ebe9;
+  border-radius: 8px;
+  color: #75858c;
+  background: #ffffff;
+}
+
+.documents-filter select,
+.document-type-filter {
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  color: #20313a;
+  cursor: pointer;
+}
+
+.documents-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.documents-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.documents-table th {
+  background: #f5f8f7;
+  color: #75858c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 16px 20px;
+}
+
+.documents-table td {
+  padding: 17px 20px;
+  border-bottom: 1px solid #e3ebe9;
+  color: #52636a;
+  font-size: 13px;
+}
+
+.document-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.document-file-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: #d9f3ec;
+  color: #20b8a5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.document-name-cell div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.document-name-cell strong {
+  color: #20313a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.document-name-cell span {
+  color: #75858c;
+  font-size: 11px;
+}
+
+.document-case-id {
+  color: #20a997 !important;
+  font-weight: 600;
+}
+
+.document-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.document-status.completed {
+  color: #239b78;
+  background: #e4f5ee;
+}
+
+.document-status.processing {
+  color: #b77b20;
+  background: #fff3dc;
+}
+
+.document-status.pending {
+  color: #75858c;
+  background: #eef1f2;
+}
+
+.document-status.flagged {
+  color: #d95d5d;
+  background: #fceaea;
+}
+
+.document-action {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #75858c;
+  cursor: pointer;
+  margin-right: 4px;
+}
+
+.document-action:hover {
+  background: #d9f3ec;
+  color: #20a997;
+}
+
+.documents-empty {
+  text-align: center;
+  padding: 45px !important;
+  color: #75858c !important;
+}
+
+.documents-empty svg {
+  margin-bottom: 10px;
+}
+
+.documents-pagination {
+  padding: 16px 20px;
+  color: #75858c;
+  font-size: 12px;
+}
+
+@media (max-width: 1000px) {
+  .documents-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .documents-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .documents-search {
+    max-width: none;
+  }
+
+  .documents-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+.documents-error {
+  color: #ff8585;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.document-action:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

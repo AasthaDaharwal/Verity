@@ -4,7 +4,8 @@ const router = express.Router();
 const {
     createCase,
     getCases,
-    getCaseById
+    getCaseById,
+    deleteCase
 } = require("../controllers/verificationCaseController");
 
 const { protect } = require("../middleware/authMiddleware");
@@ -21,5 +22,8 @@ router.get("/", getCases);
 
 // Get a single verification case
 router.get("/:id", getCaseById);
+
+// Delete a verification case
+router.delete("/:id", deleteCase);
 
 module.exports = router;

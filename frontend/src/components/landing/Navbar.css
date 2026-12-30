@@ -1,0 +1,147 @@
+
+.landing-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(11, 23, 20, 0.88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(166, 228, 196, 0.1);
+}
+
+.navbar-container {
+  max-width: 1240px;
+  height: 82px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  color: #a6e4c4;
+  background: rgba(53, 181, 130, 0.13);
+  border: 1px solid rgba(53, 181, 130, 0.3);
+  border-radius: 11px;
+}
+
+.brand-name {
+  color: #eaf3ed;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.brand-name span {
+  color: #35b582;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+}
+
+.navbar-links a,
+.navbar-login {
+  color: #a9bbb1;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.navbar-links a:hover,
+.navbar-login:hover {
+  color: #a6e4c4;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.navbar-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 19px;
+  color: #071710;
+  background: #35b582;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.navbar-cta:hover {
+  background: #a6e4c4;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(53, 181, 130, 0.2);
+}
+
+.navbar-menu-toggle,
+.mobile-navbar {
+  display: none;
+}
+
+@media (max-width: 850px) {
+  .navbar-links,
+  .navbar-actions {
+    display: none;
+  }
+
+  .navbar-menu-toggle {
+    display: grid;
+    place-items: center;
+    color: #eaf3ed;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
+  .mobile-navbar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 22px 32px 28px;
+    background: #0b1714;
+    border-top: 1px solid rgba(166, 228, 196, 0.1);
+    overflow: hidden;
+  }
+
+  .mobile-navbar a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #dce9e1;
+    text-decoration: none;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-container {
+    height: 70px;
+    padding: 0 20px;
+  }
+
+  .mobile-navbar {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

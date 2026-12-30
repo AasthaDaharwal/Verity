@@ -1,4 +1,7 @@
+
+const fs = require("fs");
 const VerificationCase = require("../models/VerificationCase");
+const Document = require("../models/Document");
 
 // Generate unique case number
 const generateCaseNumber = () => {
@@ -101,8 +104,64 @@ const getCaseById = async (req, res) => {
     }
 };
 
+// Delete verification case and its associated documents
+const deleteCase = async (req, res) => {
+    try {
+        const verificationCase = await VerificationCase.findOne({
+            _id: req.params.id,
+            organizationId: req.organizationId
+        });
+
+        if (!verificationCase) {
+            return res.status(404).json({
+                success: false,
+                message: "Verification case not found."
+            });
+        }
+
+        // Find documents belonging to this case and organization
+        const documents = await Document.find({
+            verificationCaseId: verificationCase._id,
+            organizationId: req.organizationId
+        });
+
+        // Delete locally stored files
+        for (const document of documents) {
+            if (document.filePath && fs.existsSync(document.filePath)) {
+                await fs.promises.unlink(document.filePath);
+            }
+        }
+
+        // Delete document records
+        await Document.deleteMany({
+            verificationCaseId: verificationCase._id,
+            organizationId: req.organizationId
+        });
+
+        // Delete verification case
+        await VerificationCase.deleteOne({
+            _id: verificationCase._id,
+            organizationId: req.organizationId
+        });
+
+        res.status(200).json({
+            success: true,
+            message: "Verification case and associated documents deleted successfully."
+        });
+
+    } catch (error) {
+        console.error("Delete case error:", error.message);
+
+        res.status(500).json({
+            success: false,
+            message: "Failed to delete verification case."
+        });
+    }
+};
+
 module.exports = {
     createCase,
     getCases,
-    getCaseById
+    getCaseById,
+    deleteCase
 };

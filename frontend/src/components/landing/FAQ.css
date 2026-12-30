@@ -1,0 +1,256 @@
+
+.faq-section {
+  position: relative;
+  padding: 125px 7%;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.07), transparent 32%),
+    #0b1714;
+  overflow: hidden;
+}
+
+.faq-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Heading */
+
+.faq-heading {
+  max-width: 720px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+
+.faq-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #65d6ad;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 24px;
+}
+
+.faq-heading h2 {
+  color: #f1f7f3;
+  font-size: clamp(36px, 4.5vw, 56px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+  font-weight: 650;
+  margin-bottom: 22px;
+}
+
+.faq-heading h2 span {
+  color: #72dcb5;
+}
+
+.faq-heading p {
+  color: #a1b4aa;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* FAQ List */
+
+.faq-list {
+  max-width: 900px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.3s ease;
+}
+
+.faq-item.active {
+  background: rgba(16, 185, 129, 0.045);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 27px 20px;
+  border: none;
+  background: transparent;
+  color: #edf5ef;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.faq-question:hover {
+  color: #72dcb5;
+}
+
+.faq-number {
+  min-width: 30px;
+  color: #5c8d77;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.faq-question-text {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 550;
+  line-height: 1.5;
+  transition: color 0.3s ease;
+}
+
+.faq-item.active .faq-question-text {
+  color: #72dcb5;
+}
+
+.faq-toggle {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(114, 220, 181, 0.2);
+  border-radius: 50%;
+  color: #72dcb5;
+  transition: all 0.3s ease;
+}
+
+.faq-item.active .faq-toggle {
+  background: rgba(114, 220, 181, 0.12);
+  border-color: #72dcb5;
+  transform: rotate(180deg);
+}
+
+/* Answer */
+
+.faq-answer-wrapper {
+  overflow: hidden;
+}
+
+.faq-answer {
+  padding: 0 75px 28px;
+  color: #a9bbb1;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 850px;
+}
+
+/* Bottom Note */
+
+.faq-bottom-note {
+  max-width: 900px;
+  margin: 45px auto 0;
+  padding: 25px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border: 1px solid rgba(114, 220, 181, 0.15);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.faq-bottom-note span {
+  color: #b8c8be;
+  font-size: 15px;
+}
+
+.faq-bottom-note a {
+  color: #72dcb5;
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.faq-bottom-note a:hover {
+  color: #a1f5d2;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .faq-section {
+    padding: 90px 6%;
+  }
+
+  .faq-heading {
+    margin-bottom: 45px;
+  }
+
+  .faq-heading h2 {
+    letter-spacing: -1px;
+  }
+
+  .faq-question {
+    gap: 15px;
+    padding: 23px 10px;
+  }
+
+  .faq-question-text {
+    font-size: 15px;
+  }
+
+  .faq-answer {
+    padding: 0 55px 24px;
+    font-size: 14px;
+  }
+
+  .faq-bottom-note {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .faq-section {
+    padding: 75px 5%;
+  }
+
+  .faq-eyebrow {
+    font-size: 12px;
+  }
+
+  .faq-heading h2 {
+    font-size: 35px;
+  }
+
+  .faq-heading p {
+    font-size: 15px;
+  }
+
+  .faq-question {
+    gap: 10px;
+    padding: 21px 5px;
+  }
+
+  .faq-number {
+    min-width: 23px;
+    font-size: 12px;
+  }
+
+  .faq-question-text {
+    font-size: 14px;
+  }
+
+  .faq-toggle {
+    width: 31px;
+    height: 31px;
+    min-width: 31px;
+  }
+
+  .faq-answer {
+    padding: 0 35px 22px;
+    font-size: 14px;
+  }
+
+  .faq-bottom-note {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

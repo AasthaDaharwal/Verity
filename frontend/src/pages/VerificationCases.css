@@ -1,0 +1,291 @@
+
+.cases-page {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.cases-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.cases-summary > div {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cases-summary span {
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+.cases-summary strong {
+  color: var(--color-dark);
+  font-size: 23px;
+}
+
+.cases-panel {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 21px;
+}
+
+.cases-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.cases-search,
+.cases-filter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #F5F8F7;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--color-muted);
+}
+
+.cases-search {
+  width: 340px;
+}
+
+.cases-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 11px;
+  color: var(--color-text);
+}
+
+.cases-filter select {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.cases-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.cases-list-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.cases-list-table th {
+  color: #8B9A9E;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  padding: 13px 11px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cases-list-table td {
+  color: #52646A;
+  font-size: 12px;
+  padding: 15px 11px;
+  border-bottom: 1px solid #EDF1F0;
+}
+
+.cases-list-table tbody tr:hover {
+  background: #FAFCFB;
+}
+
+.case-id-cell {
+  color: var(--color-dark-secondary) !important;
+  font-weight: 700;
+}
+
+.applicant-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.applicant-cell strong {
+  color: var(--color-text);
+  font-size: 12px;
+}
+
+.applicant-cell span {
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+.case-action-button {
+  display: inline-grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  color: var(--color-muted);
+  padding: 6px;
+  border-radius: 6px;
+  margin-right: 3px;
+}
+
+.case-action-button:hover {
+  color: var(--color-primary-dark);
+  background: var(--color-mint);
+}
+
+.cases-pagination {
+  padding-top: 18px;
+  color: var(--color-muted);
+  font-size: 10px;
+}
+
+.empty-cases {
+  text-align: center;
+  padding: 35px !important;
+  color: var(--color-muted) !important;
+}
+
+.empty-cases svg {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 700px) {
+  .cases-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cases-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cases-search {
+    width: 100%;
+  }
+
+  .cases-filter {
+    width: 100%;
+  }
+}
+
+
+
+.cases-error {
+  color: #ff8585;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.case-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.case-modal {
+  width: 100%;
+  max-width: 520px;
+  background: #102c26;
+  border: 1px solid rgba(100, 220, 170, 0.2);
+  border-radius: 16px;
+  padding: 28px;
+  color: #fff;
+}
+
+.case-modal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.case-modal-heading h2 {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.case-modal-heading p {
+  color: #a8bdb5;
+  font-size: 14px;
+  margin: 0;
+}
+
+.case-modal-close {
+  background: transparent;
+  color: #c5d8d0;
+  border: none;
+  cursor: pointer;
+}
+
+.case-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.case-modal form label {
+  font-size: 14px;
+  color: #d9e8e1;
+  margin-top: 6px;
+}
+
+.case-modal form input,
+.case-modal form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  background: #0a211c;
+  border: 1px solid #31564a;
+  border-radius: 8px;
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.case-modal form input:focus,
+.case-modal form textarea:focus {
+  border-color: #5bd6a2;
+}
+
+.case-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.case-cancel-button {
+  padding: 11px 18px;
+  border: 1px solid #49685d;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.case-modal-actions .primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

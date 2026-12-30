@@ -70,7 +70,56 @@ const documentSchema = new mongoose.Schema(
                 "failed"
             ],
             default: "pending"
+        },
+
+        fraudAnalysis: {
+            status: {
+                type: String,
+                enum: ["pending", "processing", "completed", "failed"],
+                default: "pending"
+            },
+
+            analyzedAt: {
+                type: Date,
+                default: null
+            },
+
+            integrityAnalysis: {
+                type: mongoose.Schema.Types.Mixed,
+                default: null
+            },
+
+            duplicateAnalysis: {
+                type: mongoose.Schema.Types.Mixed,
+                default: null
+            },
+
+            perceptualAnalysis: {
+                type: mongoose.Schema.Types.Mixed,
+                default: null
+            },
+
+            noiseAnalysis: {
+                type: mongoose.Schema.Types.Mixed,
+                default: null
+            },
+
+            findings: {
+                type: [mongoose.Schema.Types.Mixed],
+                default: []
+            },
+
+            reviewRequired: {
+                type: Boolean,
+                default: false
+            },
+
+            error: {
+                type: String,
+                default: null
+            }
         }
+
     },
     {
         timestamps: true

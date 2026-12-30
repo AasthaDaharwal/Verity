@@ -17,3 +17,11 @@ backend/private-uploads/
 ai-service/*.png
 ai-service/*.jpg
 ai-service/*.jpeg
+
+# Deployment configuration
+.vercel/
+
+# Python cache and test artifacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

@@ -1,0 +1,572 @@
+
+/* =====================================
+   FRAUD ANALYSIS PAGE
+===================================== */
+
+.fraud-page {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =====================================
+   ANALYSIS NOTICE
+===================================== */
+
+.analysis-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #b9e8d8;
+  background: #eaf8f2;
+  border-radius: 12px;
+}
+
+.analysis-notice-icon {
+  width: 42px;
+  height: 42px;
+  background: #d4f1e5;
+  color: #168c68;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.analysis-notice h3 {
+  margin: 0 0 7px;
+  font-size: 15px;
+  color: #176b52;
+}
+
+.analysis-notice p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #53766a;
+}
+
+/* =====================================
+   ERROR MESSAGE
+===================================== */
+
+.fraud-error {
+  color: #c43d3d;
+  font-size: 13px;
+  padding: 12px 15px;
+  background: #fff0f0;
+  border: 1px solid #f5cccc;
+  border-radius: 8px;
+}
+
+/* =====================================
+   OVERVIEW STATISTICS
+===================================== */
+
+.fraud-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.fraud-stat-card {
+  background: #ffffff;
+  border: 1px solid #e3ebe9;
+  border-radius: 12px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fraud-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(28, 68, 57, 0.07);
+}
+
+.fraud-stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fraud-stat-icon.teal {
+  background: #d9f3ec;
+  color: #20a997;
+}
+
+.fraud-stat-icon.orange {
+  background: #fff3dc;
+  color: #e9a23b;
+}
+
+.fraud-stat-icon.red {
+  background: #fceaea;
+  color: #d95d5d;
+}
+
+.fraud-stat-icon.green {
+  background: #e4f5ee;
+  color: #239b78;
+}
+
+.fraud-stat-card > span {
+  color: #75858c;
+  font-size: 12px;
+}
+
+.fraud-stat-card > strong {
+  color: #20313a;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.fraud-stat-card > small {
+  color: #89979c;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =====================================
+   SECTION HEADINGS
+===================================== */
+
+.section-heading,
+.analysis-history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.section-heading h2,
+.analysis-history-heading h2 {
+  color: #20313a;
+  font-size: 17px;
+  font-weight: 650;
+  margin: 0 0 6px;
+}
+
+.section-heading p,
+.analysis-history-heading p {
+  color: #75858c;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* =====================================
+   INTEGRITY ANALYSIS
+===================================== */
+
+.integrity-section {
+  width: 100%;
+}
+
+.integrity-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.integrity-card {
+  background: #ffffff;
+  border: 1px solid #e3ebe9;
+  border-radius: 12px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.integrity-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(28, 68, 57, 0.07);
+}
+
+.integrity-card > svg {
+  color: #20a997;
+}
+
+.integrity-card h3 {
+  color: #20313a;
+  font-size: 14px;
+  margin: 0;
+}
+
+.integrity-card p {
+  color: #75858c;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+  min-height: 55px;
+}
+
+.integrity-tag {
+  display: inline-block;
+  background: #d9f3ec;
+  color: #168c7e;
+  font-size: 10px;
+  font-weight: 650;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+/* =====================================
+   ANALYSIS HISTORY
+===================================== */
+
+.analysis-history {
+  background: #ffffff;
+  border: 1px solid #e3ebe9;
+  border-radius: 12px;
+  padding: 22px;
+  width: 100%;
+  min-width: 0;
+}
+
+.analysis-history-heading {
+  margin-bottom: 20px;
+}
+
+/* Search */
+
+.analysis-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #e3ebe9;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #75858c;
+  width: 260px;
+  background: #ffffff;
+}
+
+.analysis-search:focus-within {
+  border-color: #20b8a5;
+  box-shadow: 0 0 0 3px rgba(32, 184, 165, 0.09);
+}
+
+.analysis-search input {
+  border: none;
+  outline: none;
+  width: 100%;
+  background: transparent;
+  color: #20313a;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.analysis-search input::placeholder {
+  color: #a0adaf;
+}
+
+/* =====================================
+   DOCUMENT LIST
+===================================== */
+
+.analysis-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.analysis-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px 10px;
+  border-top: 1px solid #e8eeec;
+  width: 100%;
+  transition: background 0.2s ease;
+}
+
+.analysis-item:hover {
+  background: #fbfdfc;
+}
+
+.analysis-file-icon {
+  width: 42px;
+  height: 42px;
+  background: #d9f3ec;
+  color: #20a997;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.analysis-document-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 120px;
+}
+
+.analysis-document-info strong {
+  color: #20313a;
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.analysis-document-info span {
+  color: #75858c;
+  font-size: 11px;
+}
+
+.analysis-risk {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 85px;
+}
+
+.analysis-risk span {
+  color: #75858c;
+  font-size: 10px;
+}
+
+.analysis-risk strong {
+  color: #20313a;
+  font-size: 12px;
+}
+
+/* =====================================
+   ANALYSIS STATUS
+===================================== */
+
+.analysis-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #e4f5ee;
+  color: #168c68;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+  min-width: 90px;
+}
+
+/* =====================================
+   EXPANDABLE REPORT
+===================================== */
+
+.analysis-item details {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.analysis-item details summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #168c7e;
+  font-size: 12px;
+  font-weight: 650;
+  padding: 11px 13px;
+  background: #edf8f4;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.analysis-item details summary::-webkit-details-marker {
+  display: none;
+}
+
+.analysis-item details summary:hover {
+  background: #d9f3ec;
+}
+
+.analysis-item details[open] summary {
+  margin-bottom: 12px;
+}
+
+.analysis-item details summary svg {
+  transition: transform 0.2s ease;
+}
+
+.analysis-item details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+/* Report content */
+
+.analysis-item details > div {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #e3ebe9;
+  border-radius: 10px;
+  padding: 18px !important;
+  background: #f9fcfa !important;
+}
+
+.analysis-item details > div > div {
+  font-size: 12px;
+  color: #607179;
+}
+
+.analysis-item details > div > div strong {
+  color: #20313a;
+  font-size: 12px;
+  text-align: right;
+  word-break: break-word;
+}
+
+.analysis-item details > div > div p {
+  color: #75858c;
+  line-height: 1.6;
+  font-size: 12px;
+}
+
+/* Findings */
+
+.analysis-item details > div > div:has(> strong) {
+  min-width: 0;
+}
+
+.analysis-item details > div > div[style*="rgba(220"] {
+  border: 1px solid #f1d9d9;
+  background: #fff6f6 !important;
+  margin-top: 10px !important;
+  padding: 12px !important;
+  border-radius: 8px;
+}
+
+.analysis-item details > div > div[style*="rgba(220"] strong {
+  color: #b94b4b;
+  text-align: left;
+}
+
+.analysis-item details > div > div[style*="rgba(220"] p {
+  margin: 7px 0 0;
+  color: #765c5c;
+}
+
+/* =====================================
+   EMPTY STATE
+===================================== */
+
+.analysis-empty {
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #75858c;
+  gap: 10px;
+  text-align: center;
+}
+
+.analysis-empty svg {
+  color: #20a997;
+  margin-bottom: 5px;
+}
+
+.analysis-empty p {
+  font-size: 13px;
+  margin: 0;
+}
+
+/* =====================================
+   DISCLAIMER
+===================================== */
+
+.fraud-disclaimer {
+  color: #75858c;
+  font-size: 11px;
+  line-height: 1.7;
+  padding: 0 2px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
+  .fraud-stats-grid,
+  .integrity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .analysis-history {
+    padding: 16px;
+  }
+
+  .analysis-item {
+    gap: 12px;
+  }
+
+  .analysis-risk {
+    min-width: 100px;
+  }
+
+  .analysis-document-info {
+    flex-basis: calc(100% - 60px);
+  }
+}
+
+@media (max-width: 650px) {
+  .fraud-page {
+    gap: 20px;
+  }
+
+  .fraud-stats-grid,
+  .integrity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analysis-notice {
+    padding: 15px;
+  }
+
+  .analysis-history-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .analysis-search {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .analysis-item {
+    gap: 12px;
+  }
+
+  .analysis-risk {
+    flex-basis: calc(50% - 40px);
+  }
+
+  .analysis-status {
+    margin-left: auto;
+  }
+
+  .analysis-item details > div {
+    padding: 12px !important;
+  }
+
+  .section-heading h2,
+  .analysis-history-heading h2 {
+    font-size: 16px;
+  }
+}

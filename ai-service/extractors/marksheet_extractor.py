@@ -2,7 +2,33 @@
 import re
 import pytesseract
 from pytesseract import Output
+from PIL import Image, ImageEnhance, ImageFilter
 
+def preprocess_header(image):
+    """
+    Improve header image quality before OCR.
+    """
+
+    # Convert image to grayscale
+    image = image.convert("L")
+
+    # Increase contrast
+    image = ImageEnhance.Contrast(image).enhance(2)
+
+    # Improve sharpness
+    image = ImageEnhance.Sharpness(image).enhance(2)
+
+    # Apply a sharpening filter
+    image = image.filter(ImageFilter.SHARPEN)
+
+    # Enlarge image for better OCR recognition
+    width, height = image.size
+    image = image.resize(
+        (width * 2, height * 2),
+        Image.Resampling.LANCZOS
+    )
+
+    return image
 
 FIELD_LABELS = {
     "seat_number": [
@@ -292,7 +318,7 @@ def debug_marksheet_ocr(image):
 
         print(f"\nField: {field}")
         print("Expected labels:", labels)
-        
+
         print(
     "Normalized OCR candidates:",
     [
@@ -316,3 +342,35 @@ def debug_marksheet_ocr(image):
                 "X:", word["x"],
                 "Y:", word["y"]
             )
+
+
+def debug_header_ocr(image):
+    """
+    Test OCR on the preprocessed header.
+    """
+
+    # Crop the upper section containing exam details
+    header = image.crop((
+        50,
+        220,
+        image.width - 50,
+        400
+    ))
+
+    # Preprocess the cropped header
+    processed_header = preprocess_header(header)
+
+    # Save the processed image for inspection
+    processed_header.save("header_preprocessed.png")
+
+    print("\n========== HEADER OCR TEST ==========")
+
+    for psm in [6, 11, 12]:
+
+        text = pytesseract.image_to_string(
+            processed_header,
+            config=f"--psm {psm}"
+        )
+
+        print(f"\nPSM {psm} RESULT:")
+        print(text)
